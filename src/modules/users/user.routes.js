@@ -14,12 +14,12 @@ router.post('/register',validate({ body: createUserSchema }),registerUser);
 // ─── Authenticated user (self) ────────────────────────────────────────────────
 router.get('/me',authenticate,getMe);
 
-router.patch(
-  '/me',
-  authenticate,
-  validate({ body: updateUserSchema }),
-  updateMe
-);
+// router.patch(
+//   '/me',
+//   authenticate,
+//   validate({ body: updateUserSchema }),
+//   updateMe
+// );
 
 router.post(
   '/me/change-password',
