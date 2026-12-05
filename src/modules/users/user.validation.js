@@ -26,9 +26,9 @@ export const createUserSchema = z.object({
     .min(8, 'Password must contain at least 8 characters')
     .max(72, 'Password cannot exceed 72 characters'),
 
-  role: z
-    .enum(['appadmin', 'seller', 'buyer'])
-    .default('buyer'),
+  // role is intentionally NOT accepted from the client:
+  // public registration always creates a 'buyer' (see createUser default).
+  // Sellers register via POST /api/v1/sellers/register.
 });
 
 export const updateUserSchema = z.object({
@@ -63,10 +63,7 @@ export const changePasswordSchema = z.object({
 });
 
 export const userIdParamSchema = z.object({
-  id: z
-    .string()
-    .regex(/^\d+$/, 'User ID must be a positive integer')
-    .transform(Number),
+  id: z.uuid('User ID must be a valid UUID'),
 });
 
 export const listUsersQuerySchema = z.object({
